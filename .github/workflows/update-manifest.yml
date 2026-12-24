@@ -1,0 +1,52 @@
+name: Auto-Update PS5 Payloads Manifest
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'payloads/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate payloads.json
+        run: |
+          python3 -c '
+          import hashlib, json, os
+          owner, repo = os.environ["GITHUB_REPOSITORY"].split("/")
+          base_url = f"https://{owner}.github.io/{repo}"
+          payloads = []
+          os.makedirs("payloads", exist_ok=True)
+          for fname in sorted(os.listdir("payloads")):
+              if fname.lower().endswith((".elf", ".bin")):
+                  fpath = os.path.join("payloads", fname)
+                  sha256 = hashlib.sha256(open(fpath, "rb").read()).hexdigest()
+                  clean_id = os.path.splitext(fname)[0].lower().replace(" ", "-")
+                  payloads.append({
+                      "id": clean_id,
+                      "name": os.path.splitext(fname)[0],
+                      "filename": fname,
+                      "url": f"{base_url}/payloads/{fname}",
+                      "sha256": sha256,
+                      "description": "Hosted on GitHub Pages",
+                      "version": "1.0",
+                      "category": "GitHub Host"
+                  })
+          with open("payloads.json", "w") as f:
+              json.dump({"name": f"{owner} PS5 Payloads", "payloads": payloads}, f, indent=2)
+          '
+
+      - name: Commit updated payloads.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add payloads.json
+          git diff --staged --quiet || git commit -m "Update payloads.json"
+          git push
