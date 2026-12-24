@@ -2,6 +2,16 @@
   "name": "gamezworld PS5 Payloads",
   "payloads": [
     {
+      "id": "bfpilot",
+      "name": "bfpilot",
+      "filename": "bfpilot.elf",
+      "url": "https://gamezworld.github.io/build_github/payloads/bfpilot.elf",
+      "sha256": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+      "description": "Hosted on GitHub Pages",
+      "version": "1.0",
+      "category": "GitHub Host"
+    },
+    {
       "id": "kstuff-14.00",
       "name": "kstuff-14.00",
       "filename": "kstuff-14.00.elf",
