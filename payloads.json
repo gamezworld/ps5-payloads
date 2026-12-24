@@ -2,6 +2,16 @@
   "name": "gamezworld PS5 Payloads",
   "payloads": [
     {
+      "id": "kstuff-14.00",
+      "name": "kstuff-14.00",
+      "filename": "kstuff-14.00.elf",
+      "url": "https://gamezworld.github.io/build_github/payloads/kstuff-14.00.elf",
+      "sha256": "bc0bf2f619c425f6923aa342023e4fb4c596e19bf2e0c313bf8850d707bec026",
+      "description": "Hosted on GitHub Pages",
+      "version": "1.0",
+      "category": "GitHub Host"
+    },
+    {
       "id": "kstuff_p3_1410_compiled",
       "name": "kstuff_p3_1410_compiled",
       "filename": "kstuff_p3_1410_compiled.elf",
